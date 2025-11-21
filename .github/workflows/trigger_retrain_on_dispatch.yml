@@ -1,0 +1,21 @@
+name: Trigger Databricks Retrain
+
+on:
+  repository_dispatch:
+    types: [trigger-retrain]
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install Databricks CLI
+        run: pip install databricks-cli
+
+      - name: Trigger Retrain Job
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+          DATABRICKS_RETRAIN_JOB_ID: ${{ secrets.DATABRICKS_RETRAIN_JOB_ID }}
+        run: |
+          databricks jobs run-now --job-id $DATABRICKS_RETRAIN_JOB_ID

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/
+feature_store/
+mlruns/
+models/
+logs/
+.env

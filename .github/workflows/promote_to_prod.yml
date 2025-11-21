@@ -1,0 +1,40 @@
+name: Promote model to Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_name:
+        required: true
+        default: GelirTahminModeli_AUTO
+      model_version:
+        required: true
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install MLflow
+        run: pip install mlflow
+
+      - name: Promote Model
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+        run: |
+          python - <<PY
+import os
+from mlflow.tracking import MlflowClient
+client = MlflowClient(tracking_uri=os.getenv("MLFLOW_TRACKING_URI"))
+name = "${{ github.event.inputs.model_name }}"
+version = int("${{ github.event.inputs.model_version }}")
+client.transition_model_version_stage(name=name, version=version, stage="Production", archive_existing_versions=True)
+print("✅ Model promoted to Production:", name, version)
+PY

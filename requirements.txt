@@ -1,0 +1,10 @@
+pyspark==3.5.1
+delta-spark==3.2.0
+mlflow==2.15.0
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn
+streamlit
+databricks-cli
+requests
+python-dotenv
